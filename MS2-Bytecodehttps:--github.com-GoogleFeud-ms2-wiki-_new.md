@@ -1,4 +1,4 @@
-The MS2 compiler transforms the unsafe user source code to MS2 bytecode. The MS2 bytecode runs faster than any other javascript interpreter. The bytecode can be saved in a database so you don't have to compile the source code every time. 
+The MS2 compiler transforms the unsafe user source code to MS2 bytecode. The bytecode can be saved in a database so you don't have to compile the source code every time. 
 
 # Table of contents
 
