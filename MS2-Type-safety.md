@@ -1,4 +1,5 @@
-MS2 is a type-safe programming language, but it's type safety features are **hidden**. That means you cannot add variables of different types and get weird results like in javascript, or even worse - errors.
+MS2 is a type-safe programming language, but it's type safety features are **hidden**. That means that the end-user does not manually specify the type of variables, parameters or return types. Those are all handled under the hood.
+
 
 ## Import types
 
