@@ -24,8 +24,19 @@ const Evaler = new MS2({
    typings: {
      exports: {
         name: STRING,
-        someHook: {type: FUNCTION, returns: BOOLEAN, params: [STRING, NUMBER], required: false}
+        someHook: {type: FUNCTION, returns: BOOLEAN, params: [STRING, NUMBER], allowNull: false}
 } 
 }
 });
 ```
+
+## All typings settings
+
+- `type` - The type
+- `returns` - Only applicable to functions, the return type of the function
+- `params` - Only applicable to functions, the parameters of the function
+- `allowNull` - If the import/export can be `null`
+- `properties` - Only applicable to objects, the properties of the object
+- `of` - Only applicable to arrays, the types of the values inside the array
+- `readonly` - Only applicable to imported variables, if the variable can be overridden
+- `locked` - Only applicable to imported objects, if any of the properties of the object can be modified
