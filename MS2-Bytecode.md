@@ -3,24 +3,24 @@ The MS2 compiler transforms the unsafe user source code to MS2 bytecode. The MS2
 # Table of contents
 
 - Compiler bytecode
-    - [Number Operations](https://github.com/GoogleFeud/ms2#math--numbers)
-    - [Booleans](https://github.com/GoogleFeud/ms2#booleans)
-    - [Strings](https://github.com/GoogleFeud/ms2#strings)
-    - [Arrays](https://github.com/GoogleFeud/ms2#array-literals)
-    - [Objects](https://github.com/GoogleFeud/ms2#object-literals)
-    - [Variables](https://github.com/GoogleFeud/ms2#variables)
-    - [Property Access](https://github.com/GoogleFeud/ms2#property-access)
-    - [Functions](https://github.com/GoogleFeud/ms2#functions)
-    - [Call](https://github.com/GoogleFeud/ms2#calling)
-    - [Exporting](https://github.com/GoogleFeud/ms2#exporting)
+    - [Number Operations](https://github.com/GoogleFeud/ms2/wiki/MS2-Bytecode#math--numbers)
+    - [Booleans](https://github.com/GoogleFeud/ms2/wiki/MS2-Bytecode#booleans)
+    - [Strings](https://github.com/GoogleFeud/ms2/wiki/MS2-Bytecode#strings)
+    - [Arrays](https://github.com/GoogleFeud/ms2/wiki/MS2-Bytecode#array-literals)
+    - [Objects](https://github.com/GoogleFeud/ms2/wiki/MS2-Bytecode#object-literals)
+    - [Variables](https://github.com/GoogleFeud/ms2/wiki/MS2-Bytecode#variables)
+    - [Property Access](https://github.com/GoogleFeud/ms2/wiki/MS2-Bytecode#property-access)
+    - [Functions](https://github.com/GoogleFeud/ms2/wiki/MS2-Bytecode#functions)
+    - [Call](https://github.com/GoogleFeud/ms2/wiki/MS2-Bytecode#calling)
+    - [Exporting](https://github.com/GoogleFeud/ms2/wiki/MS2-Bytecode#exporting)
     - Logic
-        - [Or](https://github.com/GoogleFeud/ms2#or)
-        - [And](https://github.com/GoogleFeud/ms2#and)
-        - [Comparisons](https://github.com/GoogleFeud/ms2#logic-comparisons)
-        - [Not](https://github.com/GoogleFeud/ms2#not)
-        - [If](https://github.com/GoogleFeud/ms2#if)
-        - [If-Else-If-Else](https://github.com/GoogleFeud/ms2#if---else-if---else)
-    - [Loops](https://github.com/GoogleFeud/ms2#loops)
+        - [Or](https://github.com/GoogleFeud/ms2/wiki/MS2-Bytecode#or)
+        - [And](https://github.com/GoogleFeud/ms2/wiki/MS2-Bytecode#and)
+        - [Comparisons](https://github.com/GoogleFeud/ms2/wiki/MS2-Bytecode#logic-comparisons)
+        - [Not](https://github.com/GoogleFeud/ms2/wiki/MS2-Bytecode#not)
+        - [If](https://github.com/GoogleFeud/ms2/wiki/MS2-Bytecode#if)
+        - [If-Else-If-Else](https://github.com/GoogleFeud/ms2/wiki/MS2-Bytecode#if---else-if---else)
+    - [Loops](https://github.com/GoogleFeud/ms2/wiki/MS2-Bytecode#loops)
 
 ## Compiler to bytecode
 
