@@ -1,4 +1,4 @@
-The MS2 syntax is **pretty** similar to javascript, but there are a few differences, missing features, and nice additions.
+The MS2 syntax is **pretty** similar to javascript, but there are a few differences, missing features, and some nice additions.
 
 # Table Of Contents
 
@@ -20,7 +20,12 @@ The MS2 syntax is **pretty** similar to javascript, but there are a few differen
     - [Not](https://github.com/GoogleFeud/ms2/wiki/MS2-syntax#not)
     - [Call](https://github.com/GoogleFeud/ms2/wiki/MS2-syntax#call)
     - [Call Pipeline](https://github.com/GoogleFeud/ms2/wiki/MS2-syntax#call-pipeline)
-
+    - [Property Access](https://github.com/GoogleFeud/ms2/wiki/MS2-syntax#property-access)
+- [Statements](https://github.com/GoogleFeud/ms2/wiki/MS2-syntax#statements)
+    - [Declaration](https://github.com/GoogleFeud/ms2/wiki/MS2-syntax#declaration)
+    - [If](https://github.com/GoogleFeud/ms2/wiki/MS2-syntax#if)
+    - [Loop](https://github.com/GoogleFeud/ms2/wiki/MS2-syntax#loop)
+    - [Export](https://github.com/GoogleFeud/ms2/wiki/MS2-syntax#export)
 
 ## Literals
 
@@ -149,3 +154,67 @@ func(arg1, arg2, arg3);
 expression |> function |> function1 |> ...
 ```
 
+### Property access
+
+The `[]` notation **CANNOT** be used on objects!
+
+```
+const obj = {a: 1, b: 2, c: 3};
+obj.a;
+const arr = [1, 2, 3, 4, 5];
+arr[4];
+```
+
+## Statements
+
+### Declaration
+
+```js
+let name = "value";
+const constantName = 3.14;
+```
+
+### If
+
+```js
+if (expression) {
+
+} else if (expression) {
+
+} else {
+
+}
+```
+
+### Loop
+
+```
+loop(iterator) {
+ // Loop through an iterator
+}
+```
+
+```
+loop(check; after) {
+   // code
+}  
+```
+
+```
+loop(init; check; after) {
+   // code
+} 
+```
+
+```
+loop {
+  // Infinite loop
+}
+```
+
+### Export
+
+```js
+const something = 5;
+export something;
+```
