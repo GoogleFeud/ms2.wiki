@@ -12,6 +12,14 @@ The MS2 syntax is **pretty** similar to javascript, but there are a few differen
     - [Arrays](https://github.com/GoogleFeud/ms2/wiki/MS2-syntax#arrays)
     - [Objects](https://github.com/GoogleFeud/ms2/wiki/MS2-syntax#objects)
     - [Functions](https://github.com/GoogleFeud/ms2/wiki/MS2-syntax#functions)
+- [Expressions](https://github.com/GoogleFeud/ms2/wiki/MS2-syntax#expressions)
+    - [Assignment](https://github.com/GoogleFeud/ms2/wiki/MS2-syntax#assignment)
+    - [Comparison](https://github.com/GoogleFeud/ms2/wiki/MS2-syntax#comparison)
+    - [And / Or](https://github.com/GoogleFeud/ms2/wiki/MS2-syntax#and)
+    - [Ternery](https://github.com/GoogleFeud/ms2/wiki/MS2-syntax#ternery)
+    - [Not](https://github.com/GoogleFeud/ms2/wiki/MS2-syntax#not)
+    - [Call](https://github.com/GoogleFeud/ms2/wiki/MS2-syntax#call)
+    - [Call Pipeline](https://github.com/GoogleFeud/ms2/wiki/MS2-syntax#call-pipeline)
 
 
 ## Literals
@@ -92,3 +100,52 @@ Functions can also have only one expression as their body:
 ```js
 (a, b) => a + b;
 ```
+
+## Expressions
+
+### Assignment
+
+Returns the value. This also accounts for `+=`, `-=`, `*=` and `/=`.
+
+```js
+variableName = "value";
+```
+
+### Comparison
+
+Same for `>`, `<`, `>=`, `<=`, `!=`. Unlike javascript, there's only strict comparison, which means `1 == "1"` will yield `false`.
+
+```js
+variableName == "something"
+```
+
+### And
+
+Same for `||`. `&&` returns the second one if both are true, and `||` will return the second one if the first one is falsey.
+
+```js
+variable1 && variable
+```
+
+### Ternery
+
+```
+a > b ?? ifTrue:ifFalse 
+```
+
+### Not
+
+```!value```
+
+### Call
+
+```js
+func(arg1, arg2, arg3);
+```
+
+### Call pipeline
+
+```
+expression |> function |> function1 |> ...
+```
+
