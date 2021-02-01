@@ -189,7 +189,7 @@ if (expression) {
 ### Loop
 
 ```
-loop(iterator) {
+loop(check) {
  // Loop through an iterator
 }
 ```
