@@ -151,7 +151,7 @@ func(arg1, arg2, arg3);
 ### Call pipeline
 
 ```
-expression |> function |> function1 |> ...
+expression->function1->function2->function3...
 ```
 
 ### Property access
