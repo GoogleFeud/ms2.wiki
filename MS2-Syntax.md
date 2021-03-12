@@ -49,7 +49,7 @@ Comment */
 Meta tags don't get compiled to bytecode, they get returned by the `parse` function. The meta tag value can be a raw literal - `string`, `number`, `boolean`, or `null`.
 
 ```js
-meta name "something"
+meta name = "something"
 ```
 
 ### Numbers
