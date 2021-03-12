@@ -16,14 +16,13 @@ The MS2 syntax is **pretty** similar to javascript, but there are a few differen
     - [Assignment](https://github.com/GoogleFeud/ms2/wiki/MS2-syntax#assignment)
     - [Comparison](https://github.com/GoogleFeud/ms2/wiki/MS2-syntax#comparison)
     - [And / Or](https://github.com/GoogleFeud/ms2/wiki/MS2-syntax#and)
-    - [Ternery](https://github.com/GoogleFeud/ms2/wiki/MS2-syntax#ternery)
     - [Not](https://github.com/GoogleFeud/ms2/wiki/MS2-syntax#not)
     - [Call](https://github.com/GoogleFeud/ms2/wiki/MS2-syntax#call)
     - [Call Pipeline](https://github.com/GoogleFeud/ms2/wiki/MS2-syntax#call-pipeline)
     - [Property Access](https://github.com/GoogleFeud/ms2/wiki/MS2-syntax#property-access)
+    - [If](https://github.com/GoogleFeud/ms2/wiki/MS2-syntax#if)
 - [Statements](https://github.com/GoogleFeud/ms2/wiki/MS2-syntax#statements)
     - [Declaration](https://github.com/GoogleFeud/ms2/wiki/MS2-syntax#declaration)
-    - [If](https://github.com/GoogleFeud/ms2/wiki/MS2-syntax#if)
     - [Loop](https://github.com/GoogleFeud/ms2/wiki/MS2-syntax#loop)
     - [Export](https://github.com/GoogleFeud/ms2/wiki/MS2-syntax#export)
 
@@ -151,12 +150,6 @@ Same for `||`. `&&` returns the second one if both are true, and `||` will retur
 variable1 && variable
 ```
 
-### Ternery
-
-```
-a > b ?? ifTrue:ifFalse 
-```
-
 ### Not
 
 ```!value```
@@ -185,17 +178,6 @@ const obj = X{a: { b: { c: null } } };
 obj.a?.b?.c?.d;
 ```
 
-## Statements
-
-### Declaration
-
-```js
-let name = "value";
-const constantName = 3.14;
-```
-
-Once a let variable is declared with an initializor, it's type cannot be changed after assignment.
-
 ### If
 
 ```js
@@ -207,6 +189,17 @@ if (expression) {
 
 }
 ```
+
+## Statements
+
+### Declaration
+
+```js
+let name = "value";
+const constantName = 3.14;
+```
+
+Once a let variable is declared with an initializor, it's type cannot be changed after assignment.
 
 ### Loop
 
