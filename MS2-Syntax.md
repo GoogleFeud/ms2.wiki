@@ -90,14 +90,21 @@ null
 [1, 2, null, true, "Hello!"]
 ```
 
-### Objects
+### Objects / Structs
 
+Declaring a structure:
 ```js
-{
-a: 1,
-b: 2,
-c: null
+struct Person {
+    name,
+    age = 18, // Default values
+    skills? // Nullable
 }
+```
+
+Instantiating a structure:
+```
+const me = Person{name: "GoogleFeud"};
+print(me); // {name: "GoogleFeud", age: 18}
 ```
 
 ### Functions
