@@ -31,10 +31,17 @@ The MS2 syntax is **pretty** similar to javascript, but there are a few differen
 
 ### Comments
 
-There are only inline comments.
+Inline:
 
 ```
 // Comment...
+```
+
+Multiline:
+
+```
+/* Comment
+Comment */
 ```
 
 ### Meta tags
