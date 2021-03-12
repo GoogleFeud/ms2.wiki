@@ -10,7 +10,7 @@ The MS2 syntax is **pretty** similar to javascript, but there are a few differen
     - [Strings](https://github.com/GoogleFeud/ms2/wiki/MS2-syntax#strings)
     - [Null](https://github.com/GoogleFeud/ms2/wiki/MS2-syntax#null)
     - [Arrays](https://github.com/GoogleFeud/ms2/wiki/MS2-syntax#arrays)
-    - [Objects](https://github.com/GoogleFeud/ms2/wiki/MS2-syntax#objects)
+    - [Structures / Objects](https://github.com/GoogleFeud/ms2/wiki/MS2-syntax#objects--structs)
     - [Functions](https://github.com/GoogleFeud/ms2/wiki/MS2-syntax#functions)
 - [Expressions](https://github.com/GoogleFeud/ms2/wiki/MS2-syntax#expressions)
     - [Assignment](https://github.com/GoogleFeud/ms2/wiki/MS2-syntax#assignment)
@@ -107,6 +107,11 @@ const me = Person{name: "GoogleFeud"};
 print(me); // {name: "GoogleFeud", age: 18}
 ```
 
+Once a structure field has a default value, it's type cannot change.
+
+**Why strucutres?**    
+Structures are the best way to guarantee type safety while also doing it implicitly.
+
 ### Functions
 
 This is the only way to define functions. Functions are treated as first-class citizens, they can be assigned to variables and passed as arguments. 
@@ -162,18 +167,12 @@ a > b ?? ifTrue:ifFalse
 func(arg1, arg2, arg3);
 ```
 
-### Call pipeline
-
-```
-expression->function1->function2->function3...
-```
-
 ### Property access
 
 The `[]` notation **CANNOT** be used on objects!
 
 ```
-const obj = {a: 1, b: 2, c: 3};
+const obj = X{a: 1, b: 2, c: 3};
 obj.a;
 const arr = [1, 2, 3, 4, 5];
 arr[4];
@@ -182,7 +181,7 @@ arr[4];
 **Optional chaining:**
 
 ```
-const obj = {a: { b: { c: null } } };
+const obj = X{a: { b: { c: null } } };
 obj.a?.b?.c?.d;
 ```
 
@@ -194,6 +193,8 @@ obj.a?.b?.c?.d;
 let name = "value";
 const constantName = 3.14;
 ```
+
+Once a let variable is declared with an initializor, it's type cannot be changed after assignment.
 
 ### If
 
