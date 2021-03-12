@@ -46,10 +46,10 @@ Comment */
 
 ### Meta tags
 
-Meta tags don't get compiled to bytecode, they get returned by the `parse` function. The meta tag value can be a raw literal - `string`, `number`, `boolean`, `null`, `array` (of raw literals) or an `object` (of raw literals)
+Meta tags don't get compiled to bytecode, they get returned by the `parse` function. The meta tag value can be a raw literal - `string`, `number`, `boolean`, or `null`.
 
 ```js
-#name "something"
+meta name "something"
 ```
 
 ### Numbers
