@@ -1,4 +1,41 @@
-MS2 is a type-safe programming language, but it's type safety features are **hidden**. That means that the end-user does not manually specify the type of variables, parameters or return types. Those are all handled under the hood.
+MS2 is a type-safe programming language, but it's type safety features are **implicit**. That means that the end-user does not manually specify the type of variables, parameters or return types. Those are all handled under the hood.
+
+### How implicit types work 
+
+### Variables
+
+Structure fields work in **exactly** the same way.
+#### const
+
+Here `a` is of type `number` and can never change it's value or it's type.
+```js
+const a = 5;
+```
+
+#### let
+
+`a` is initially declared as a number, so it's type is locked to `number`. The second line will throw an error.
+```js
+let a = 5;
+a = "Hello";
+```
+
+In this case `a` is **nullable**. It can be **null** or the **first value that gets assigned to it**. So `null|number`. The third line will throw an error. 
+
+```js
+let a;
+a = 5;
+a = "Hello!";
+```
+
+### Arrays
+
+Arrays can contain values of multiple types, but there are a few rules.
+
+Array literals which have values inside are considered **static** - they cannot be written to, only read.
+```js
+const arr = [1, 2, "a"];
+```
 
 
 ## Import types
