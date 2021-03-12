@@ -1,10 +1,11 @@
 MS2 is a type-safe programming language, but it's type safety features are **implicit**. That means that the end-user does not manually specify the type of variables, parameters or return types. Those are all handled under the hood.
 
-### How implicit types work 
+## How implicit types work 
 
 ### Variables
 
 Structure fields work in **exactly** the same way.
+
 #### const
 
 Here `a` is of type `number` and can never change it's value or it's type.
@@ -14,67 +15,69 @@ const a = 5;
 
 #### let
 
-`a` is initially declared as a number, so it's type is locked to `number`. The second line will throw an error.
+`a` is initially declared as a number, so it's type is locked to `number`. 
 ```js
 let a = 5;
-a = "Hello";
+a = "Hello"; // Error
 ```
 
-In this case `a` is **nullable**. It can be **null** or the **first value that gets assigned to it**. So `null|number`. The third line will throw an error. 
+In this case `a` is **nullable**. It can be **null** or the **first value that gets assigned to it**. So `null|number` in this case.
 
 ```js
 let a;
 a = 5;
-a = "Hello!";
+a = "Hello!"; // Error
 ```
 
 ### Arrays
 
-Arrays can contain values of multiple types, but there are a few rules.
+Arrays can contain values of multiple types, but the type of the value at a certain index cannot change.
 
-Array literals which have values inside are considered **static** - they cannot be written to, only read.
 ```js
 const arr = [1, 2, "a"];
+arr[0] = "Hello" // Error!
+arr.push(true); // Fine!
+arr[3] = 1; // Error!
+arr[3] = false; // Fine!
+```
+
+### Function parameters / return values
+
+Function parameters remain **unknown** until the function is called in the code
+
+```js
+const myFn = (a, b) => {
+return a + b; // MS doesn't know a or b, and the type of the returned value
+};
+
+myFn("Hello, I'm ", 5); // MS now knows a is a string, b is a number, and the return value is a string
+myFn(5, "Hello, I'm "); // Error! Args types are not compatible
+```
+
+## How to provide typings for your imports / exports
+
+A type looks like this:
+```js
+{
+id: number, 
+extends?: number,
+properties?: Record<string, Typing|number>,
+parameters?: Array<Typing|number>,
+returns?: Typing|number,
+nullable?: boolean
+}
+```
+
+## Built-in types
+
+```
+UNKNOWN: 0,
+NULL: 1,
+NUMBER: 2,
+STRING: 3,
+BOOLEAN: 4,
+ARRAY: 5,
+FUNCTION: 6
 ```
 
 
-## Import types
-
-You should always provide typings to the objects you import. For example:
-
-```js
-const Evaler = new MS2({
-   typings: {
-     imports: {
-      player: { type: OBJECT, properties: { name: STRING, id: NUMBER } },
-      someArr: { type: ARRAY, of: [STRING, NUMBER], readonly: true }
-} 
-}
-});
-``` 
-
-## Export types
-
-Same for the export types. In order to make sure you are getting all the exports you need, specify them:
-
-```js
-const Evaler = new MS2({
-   typings: {
-     exports: {
-        name: STRING,
-        someHook: {type: FUNCTION, returns: BOOLEAN, params: [STRING, NUMBER], allowNull: false}
-} 
-}
-});
-```
-
-## All typings settings
-
-- `type` - The type
-- `returns` - Only applicable to functions, the return type of the function
-- `params` - Only applicable to functions, the parameters of the function
-- `allowNull` - If the import/export can be `null`
-- `properties` - Only applicable to objects, the properties of the object
-- `of` - Only applicable to arrays, the types of the values inside the array
-- `readonly` - Only applicable to imported variables, if the variable can be overridden
-- `locked` - Only applicable to imported objects, if any of the properties of the object can be modified
