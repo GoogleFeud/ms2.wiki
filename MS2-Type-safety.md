@@ -1,10 +1,18 @@
-MS2 is a type-safe programming language, but it's type safety features are **implicit**. That means that the end-user does not manually specify the type of variables, parameters or return types. Those are all handled under the hood.
+MS2 is mostly a type-safe programming language, but it's type safety features are **implicit**. That means that the end-user does not manually specify the type of variables, parameters or return types. Those are all handled under the hood.
+
+## What is completely type-safe?
+
+:heavy_check_mark: Imported / Exported variables   
+:heavy_check_mark: Variables    
+:heavy_check_mark: Objects / Structures    
+:heavy_check_mark: Function arguments / return values    
+:x: Arrays
 
 ## How implicit types work 
 
 ### Variables
 
-Structure fields work in **exactly** the same way.
+Structure fields work in the same way.
 
 #### const
 
@@ -19,6 +27,8 @@ const a = 5;
 ```js
 let a = 5;
 a = "Hello"; // Error
+a = 10; // Valid
+a = null; // Error
 ```
 
 In this case `a` is **nullable**. It can be **null** or the **first value that gets assigned to it**. So `null|number` in this case.
@@ -27,32 +37,18 @@ In this case `a` is **nullable**. It can be **null** or the **first value that g
 let a;
 a = 5;
 a = "Hello!"; // Error
+a = 10; // Valid
+a = null; // Error
 ```
 
-### Arrays
+### Functions
 
-Arrays can contain values of multiple types, but the type of the value at a certain index cannot change.
+At first, the types of the function arguments and return value are **unknown**, but once the function is called with the correct amount of arguments, the types of the arguments and the return type get locked in:
 
 ```js
-const arr = [1, 2, "a"];
-arr[0] = "Hello" // Error!
-arr.push(true); // Fine!
-arr[3] = 1; // Error!
-arr[3] = false; // Fine!
-```
-
-### Function parameters / return values
-
-Function parameters remain **unknown** until the function is called in the code
-
-```js
-const myFn = (a, b) => {
-return a + b; // MS doesn't know a or b, and the type of the returned value
-};
-
-myFn("Hello, I'm ", 5); // MS now knows a is a string, b is a number, and the return value is a string
-myFn(5, "Hello, I'm "); // Error! Args types are not compatible
-```
+const fn = (a, b, c) => a + b + c; // a, b, c's types are unknown, the body doesn't get type-checked at all.
+fn(1, 5, true); // ERROR! 
+``` 
 
 ## How to provide typings for your imports / exports
 
